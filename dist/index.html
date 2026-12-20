@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভয়েস টাইপার সেটিংস</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#667085;--line:#dfe3e8;--accent:#2f6fed;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1d22;--card:#25282f;--text:#eceef2;--muted:#9aa3b2;--line:#363b45;--accent:#6b9bff}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,system-ui,"Noto Sans Bengali",sans-serif}
+h1{font-size:18px;margin:0 0 12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+h2{font-size:13px;color:var(--muted);margin:0 0 8px;font-weight:600}
+input[type=password],input[type=text],select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+button.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.key{padding:7px 12px;border:1px dashed var(--line);border-radius:8px;font-weight:600;margin-bottom:8px}
+.hint{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label.c{display:flex;gap:8px;align-items:center}
+#msg{min-height:1.4em;font-size:13px}
+#status{font-size:13px;color:var(--muted);word-break:break-word}
+</style>
+</head>
+<body>
+<h1>🎙 ভয়েস টাইপার</h1>
+
+<section>
+  <h2>Groq API key (ফ্রি)</h2>
+  <input type="password" id="key" placeholder="gsk_..." autocomplete="off">
+  <p class="hint">console.groq.com/keys থেকে ফ্রিতে key বানান। key শুধু আপনার Mac-এ থাকে।</p>
+</section>
+
+<section>
+  <h2>ভাষা</h2>
+  <select id="lang">
+    <option value="bn">বাংলা</option>
+    <option value="en">English</option>
+    <option value="auto">অটো (বাংলা + ইংরেজি মেশানো)</option>
+  </select>
+</section>
+
+<section>
+  <h2>কিবোর্ড শর্টকাট (চালু / বন্ধ)</h2>
+  <div class="key" id="sc"></div>
+  <div class="row"><button id="rec">শর্টকাট বদলান</button></div>
+  <p class="hint">সঙ্গে ⌘, ⌃ বা ⌥ থাকতে হবে। চাপলে রেকর্ড শুরু, আবার চাপলে লেখা বসবে।</p>
+</section>
+
+<section>
+  <label class="c"><input type="checkbox" id="restore"> লেখা বসানোর পর আগের ক্লিপবোর্ড ফিরিয়ে দিন</label>
+</section>
+
+<div class="row">
+  <button class="p" id="save">সেভ করুন</button>
+  <button id="acc">Accessibility অনুমতি পরীক্ষা</button>
+</div>
+<div id="msg"></div>
+
+<section>
+  <h2>সর্বশেষ অবস্থা</h2>
+  <div id="status">—</div>
+</section>
+
+<section>
+  <h2>প্রথমবার যা করতে হবে</h2>
+  <p class="hint" style="margin:0">১) প্রথম রেকর্ডে <b>Microphone</b> অনুমতি চাইবে, Allow দিন।<br>
+  ২) System Settings → Privacy &amp; Security → <b>Accessibility</b>-এ VoiceTyper অন করুন (লেখা বসানোর জন্য)।<br>
+  ৩) ভয়েস কমান্ড: “দাঁড়ি”, “কমা”, “প্রশ্নবোধক”, “নতুন লাইন”।</p>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

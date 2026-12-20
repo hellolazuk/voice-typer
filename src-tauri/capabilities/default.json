@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "settings window",
+  "windows": ["settings"],
+  "permissions": ["core:default"]
+}
